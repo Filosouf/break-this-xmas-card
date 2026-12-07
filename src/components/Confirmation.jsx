@@ -7,9 +7,10 @@ export function Confirmation({ headingRef, values, onEdit, onRestart }) {
       <p className="lead">Vertskapet trekker pusten dypt, finner frem flere tallerkener og gleder seg på sitt eget vis.</p>
 
       <dl className="registration-summary">
-        <div><dt>Følgets kontaktperson</dt><dd>{values.name}</dd></div>
-        <div><dt>Antall til bords</dt><dd>{values.guests} {values.guests === '1' ? 'gjest' : 'gjester'}</dd></div>
-        <div><dt>Med til fellesbordet</dt><dd>{values.contribution}</dd></div>
+        <div><dt>Navn</dt><dd data-testid="confirmation-name">{values.name}</dd></div>
+        <div><dt>Med til gildet</dt><dd data-testid="confirmation-contribution">{values.contribution}</dd></div>
+        <div><dt>Julestemning</dt><dd data-testid="confirmation-mood">{values.mood} / 100</dd></div>
+        <div><dt>Bordplass</dt><dd data-testid="confirmation-seat">Plass {values.seat}</dd></div>
       </dl>
 
       <div className="confirmation-reminder">

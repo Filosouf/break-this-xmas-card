@@ -35,17 +35,6 @@ dd { margin: 0; font-size: 0.85rem; font-weight: 600; overflow-wrap: anywhere; }
 .invitation-actions > p { color: #65705f; font-size: 0.73rem; }
 .form-page, .confirmation-page { max-width: 740px; margin-inline: auto; }
 .form-page h1, .confirmation-page h1 { font-size: clamp(2.7rem, 5vw, 3.8rem); }
-.form-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 26px; margin-top: 36px; }
-.field-wide { grid-column: 1 / -1; }
-.field { min-width: 0; }
-.field label { display: block; font-size: 0.82rem; font-weight: 650; margin-bottom: 9px; }
-.field label span { font-size: 0.72rem; font-weight: 400; color: #65705f; }
-.field input, .field textarea { display: block; width: 100%; min-height: 50px; border: 1px solid #a6ad9e; border-radius: 3px; background: #fffefa; padding: 12px 14px; color: #293c32; font-size: 0.9rem; }
-.field textarea { resize: vertical; }
-.field input::placeholder, .field textarea::placeholder { color: #70766a; opacity: 1; }
-.field [aria-invalid='true'] { border: 2px solid #9c322b; }
-.field-hint { font-size: 0.72rem; color: #65705f; margin-top: 7px; }
-.field-error { font-size: 0.76rem; color: #9c322b; font-weight: 600; margin-top: 8px; }
 .demo-note { border-left: 2px solid #b5976d; padding: 4px 0 4px 14px; font-size: 0.74rem; color: #65705f; margin-top: 30px; }
 .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 22px; margin-top: 30px; }
 .primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 22px; border: 1px solid #214b3b; border-radius: 4px; padding: 14px 24px; min-height: 50px; background: #214b3b; color: #fffdf6; font-size: 0.9rem; font-weight: 650; cursor: pointer; }
@@ -93,4 +82,10 @@ dd { margin: 0; font-size: 0.85rem; font-weight: 600; overflow-wrap: anywhere; }
   .form-grid { margin-top: 28px; gap: 22px; }
   .field label span { display: inline-block; }
   .site-footer { flex-direction: column; gap: 4px; text-align: center; font-size: 0.62rem; }
+}
+
+@media (max-width: 600px) {
+  .steps { gap: 0; justify-content: space-between; }
+  .step { flex-direction: column; gap: 5px; font-size: .54rem; }
+  .step-label { white-space: nowrap; }
 }

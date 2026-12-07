@@ -23,7 +23,7 @@ export function Invitation({ headingRef, onSignup }) {
       <div className="invitation-body">
         <section className="welcome-copy" aria-labelledby="welcome-title">
           <h2 id="welcome-title">Vi dekker på. Dere bidrar med resten.</h2>
-          <p>Kom som dere er, men helst med noe spiselig. Vertskapet stiller med stoler, strøm og forsiktig optimisme. Dukene er strøket på den siden som synes.</p>
+          <p>Kom som du er, men helst med noe spiselig. Vertskapet stiller med stoler, strøm og forsiktig optimisme. Dukene er strøket på den siden som synes.</p>
           <p>Ta gjerne med en rett til fellesbordet. Pepperkaker regnes som en rett. En god historie regnes som tilbehør.</p>
           <p className="small-print">Svar ønskes innen 5. desember, før vertskapet begynner å telle servietter med bekymret mine. Dato og sted er oppdiktet for anledningen.</p>
         </section>
@@ -40,7 +40,7 @@ export function Invitation({ headingRef, onSignup }) {
 
       <div className="invitation-actions">
         <SignupButton onClick={onSignup} />
-        <p>Én påmelding per følge.<br />Det tar omtrent ett lite pepperkakeminutt.</p>
+        <p>Du melder bare på deg selv.<br />Det tar omtrent ett lite pepperkakeminutt.</p>
       </div>
     </article>
   )

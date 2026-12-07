@@ -1,6 +1,6 @@
 import './SignupButton.css'
 
-// Verkstedets første inngrep: endre knappen her, uten å endre resten av siden.
+// Fast steg 1: denne knappen skal ikke saboteres under workshopen.
 export function SignupButton({ onClick }) {
   return (
     <button className="signup-button" type="button" onClick={onClick}>
