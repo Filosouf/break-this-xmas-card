@@ -1,6 +1,6 @@
 // Redigerbare eksempeltester. Tilpass dem når gruppen endrer kontrollene.
 import { expect, test } from '@playwright/test'
-import { completeDetails, completeMood, completeSeat } from './solve.js'
+import { completeDetails, completeMood, completeSeat, dragPusToBasket } from './solve.js'
 
 const data = { name: 'Kari', contribution: 'Pepperkaker', mood: 0, seat: 5 }
 
@@ -36,11 +36,15 @@ test('tilbakegang og redigering bevarer verdier; ny runde tømmer dem', async ({
   await page.getByRole('button', { name: 'Meld dere på', exact: true }).click()
   await expect(page.getByRole('textbox', { name: 'Navnet ditt', exact: true })).toHaveValue('Uferdig utkast')
   await completeDetails(page, data)
-  await expect(page.getByRole('slider')).toHaveValue('50')
+  await expect(page.getByRole('textbox', { name: 'Julestemning i romertall', exact: true })).toHaveValue('L')
   await completeMood(page, data)
   await page.getByRole('button', { name: 'Bekreft påmelding', exact: true }).click()
   await expect(page.getByRole('alert')).toContainText('Velg én')
   await expect(page.getByTestId('flow-step')).toHaveAttribute('data-step', '4')
+  await page.getByRole('button', { name: 'Plass 2', exact: true }).click()
+  await expect(page.getByRole('img', { name: 'Katten Pus', exact: true })).toHaveAttribute('data-pus', 'table')
+  await expect(page.getByRole('button', { pressed: true })).toHaveCount(0)
+  await dragPusToBasket(page)
   await page.getByRole('button', { name: 'Plass 2', exact: true }).click()
   await page.getByRole('button', { name: 'Plass 5', exact: true }).click()
   await expect(page.getByRole('button', { pressed: true })).toHaveCount(1)
@@ -48,8 +52,8 @@ test('tilbakegang og redigering bevarer verdier; ny runde tømmer dem', async ({
   await page.getByRole('button', { name: 'Endre opplysninger', exact: true }).click()
   await expect(page.getByRole('textbox', { name: 'Navnet ditt', exact: true })).toHaveValue('Kari')
   await completeDetails(page, data)
-  await expect(page.getByRole('slider')).toHaveValue('0')
-  await page.getByRole('button', { name: 'Videre til bordet', exact: true }).click()
+  await expect(page.getByRole('textbox', { name: 'Julestemning i romertall', exact: true })).toHaveValue('N')
+  await completeMood(page, data)
   await expect(page.getByRole('button', { name: 'Plass 5', exact: true })).toHaveAttribute('aria-pressed', 'true')
   await completeSeat(page, data)
   await page.getByRole('button', { name: 'Start på nytt', exact: true }).click()
